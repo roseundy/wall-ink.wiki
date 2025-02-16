@@ -19,14 +19,14 @@
 The Wall-Ink firmware was written for the ESP8266 using the Arduino stack. It downloads an image, displays it to a screen, and sleeps for a while.
 
 # Building
-The firmware was built using Arduino IDE 1.8.7. It used ESP8266 board version 2.4.2. It used commit af110914ef6618a974a062a860185aeeb0dc9e67 of the library found here: https://github.com/caedm/GxEPD. It used the Adafruit GFX library version 1.2.3. Later versions of these libraries may work, but these are included for reference in case they don't.
+The firmware was built using Arduino IDE 1.8.7. It used ESP8266 board version 2.4.2. It used commit af110914ef6618a974a062a860185aeeb0dc9e67 of the library found here: https://github.com/roseundy/GxEPD. It used the Adafruit GFX library version 1.2.3. Later versions of these libraries may work, but these are included for reference in case they don't.
 
 ## Setup Your Build Environment
 First, you need to install the Arduino IDE. To do this, download the IDE from Arduino's website: https://www.arduino.cc/en/Main/Software
 
 **TIP:  For Linux users, do not install the IDE with your package manager; you will almost certainly end up with an older version!**
 
-Download the GxEPD library from https://github.com/caedm/GxEPD as a .zip file
+Download the GxEPD library from https://github.com/roseundy/GxEPD as a .zip file
 
 Open the Arduino IDE
 
@@ -63,7 +63,7 @@ The ESP8266 checks to see if it's in admin mode. If it is, it starts broadcastin
 #### Connect to WiFi
 If the ESP8266 is using information stored from a previous connection, connecting to WiFi takes the ESP8266 1-5 seconds. Most of this time is spent waiting for a DHCP lease. Otherwise, it takes about an extra 10 seconds for the ESP8266 to scan the different access points to determine which has the best connection.
 #### Get beginning of image file
-If the file is a dynamically generated file, this takes 1-3 seconds. This is because the server needs to go through the process of contacting the relevant databases and generating it; more information on that process can be found at the [https://github.com/caedm/wall-ink-server Wall-Ink-Server github repo]. If the file is a static file, it usually takes 0.1-0.5 seconds.
+If the file is a dynamically generated file, this takes 1-3 seconds. This is because the server needs to go through the process of contacting the relevant databases and generating it; more information on that process can be found at the [https://github.com/roseundy/wall-ink-server Wall-Ink-Server github repo]. If the file is a static file, it usually takes 0.1-0.5 seconds.
 #### Process beginning of the file
 The beginning of the image file contains certain useful data: the current time, the next time the ESP8266 should update, and a hash of the image. The ESP8266 first checks the image hash against the last one it stored. It then checks the current time against the time it expects it to be, and adjusts its sleep time accordingly. It then stores these values. If the image hashes matched, it immediately goes to sleep. Otherwise, it downloads the rest of the file. This step takes <0.1 seconds.
 #### Initialize the display and download remainder of the file
@@ -87,7 +87,7 @@ The shortest the ESP8266 will try to deep sleep for at a time, in seconds.
 #### INITIAL_CRASH_SLEEP_SECONDS
 The number of seconds the ESP8266 waits after the first crash before trying again. This number actually gets multiplied by 4, so a value of 15 really means 60.
 #### INITIAL_DRIFT_SECONDS
-The number of seconds the ESP8266 adds to its sleep time by default to adjust for [time drift in the RTC](https://github.com/caedm/wall-ink/wiki/Sleeping-and-clock-skew#clock-skew-and-fudge-factor). This doesn't matter too much, because the ESP8266 will adapt this value as it runs. Note that this time drift compensation won't work well for sleep times of more than a few hours.
+The number of seconds the ESP8266 adds to its sleep time by default to adjust for [time drift in the RTC](https://github.com/roseundy/wall-ink/wiki/Sleeping-and-clock-skew#clock-skew-and-fudge-factor). This doesn't matter too much, because the ESP8266 will adapt this value as it runs. Note that this time drift compensation won't work well for sleep times of more than a few hours.
 #### ADMIN_PASSWORD
 This is the password you'll need if you want to connect to the device when it is in admin mode
 #### DEFAULT_IMAGE_KEY
@@ -104,7 +104,7 @@ This is the next time the ESP8266 plans on waking, in Unix time
 #### elapsedTime
 This is the estimated amount of time the ESP8266 thinks has elapsed since it started sleeping
 #### driftSeconds
-This is the number of seconds added to the sleep time to account for [time drift in the RTC](https://github.com/caedm/wall-ink/wiki/Sleeping-and-clock-skew#clock-skew-and-fudge-factor).
+This is the number of seconds added to the sleep time to account for [time drift in the RTC](https://github.com/roseundy/wall-ink/wiki/Sleeping-and-clock-skew#clock-skew-and-fudge-factor).
 #### crashSleepSeconds
 This is the number of seconds the ESP8266 will sleep for after a crash. It is multplied by 4 before each sleep cycle, but will never be allowed to exceed 1 day.
 #### channel
@@ -118,7 +118,7 @@ This is the SSID of the last wireless access point the ESP8266 connected to.
 #### password
 This is the password of the last wireless access point the ESP8266 connected to.
 #### imageHash
-This is a hash of the last image to have been downloaded and displayed to the screen.  This is referred to as ["chunk 4"](https://github.com/caedm/wall-ink-server/wiki/Wall-ink-image-formats-and-image-handling#header-chunk-4--image-message-authentication-code) in the [wink file header](https://github.com/caedm/wall-ink-server/wiki/Wall-ink-image-formats-and-image-handling#wink-file-header).
+This is a hash of the last image to have been downloaded and displayed to the screen.  This is referred to as ["chunk 4"](https://github.com/roseundy/wall-ink-server/wiki/Wall-ink-image-formats-and-image-handling#header-chunk-4--image-message-authentication-code) in the [wink file header](https://github.com/roseundy/wall-ink-server/wiki/Wall-ink-image-formats-and-image-handling#wink-file-header).
 #### errorCode
 This is the last unreported error to have occurred. It will upload this next time it contacts the server, and then reset the value to 0.
 
@@ -155,10 +155,10 @@ At the top of the sketch, you may define up to 2 default SSIDs and passwords (th
 After the Wall-Ink display connects to wifi, it makes an http GET request that looks something like this: ```yourbaseurlhere?mac_address=ECFABC0DBAED&firmware=2.07c&error=0&voltage=3.05```
 
 # Error reporting
-When there is an error, it is saved to RTC memory and reported next time the device checks in. The error codes are then logged to ```www/log.txt``` The key is at https://github.com/caedm/wall-ink/blob/master/stream_screen/error_codes.txt
+When there is an error, it is saved to RTC memory and reported next time the device checks in. The error codes are then logged to ```www/log.txt``` The key is at https://github.com/roseundy/wall-ink/blob/master/stream_screen/error_codes.txt
 
 # Serial debugging
-When the device is in [[admin mode]], there is an option to enable [debug mode](https://github.com/caedm/wall-ink/wiki/Admin-mode#debug-mode-1). When this option is enabled, you can use a USB to Serial adapter to connect to the device at 115200 baud to get some debug information from it.
+When the device is in [[admin mode]], there is an option to enable [debug mode](https://github.com/roseundy/wall-ink/wiki/Admin-mode#debug-mode-1). When this option is enabled, you can use a USB to Serial adapter to connect to the device at 115200 baud to get some debug information from it.
 
 # Battery saving measures
 Several Battery saving measures have been taken. Here are a few:

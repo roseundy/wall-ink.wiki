@@ -8,7 +8,7 @@ When the [Admin-Run-Flash switch](circuit#admin-run-flash-switch) is in the "Adm
 This is what the e-ink screen will look like while in Admin mode.  To exit Admin mode, move the switch back to Run mode and push reset.
 
 # Where settings are stored
-The settings in Admin mode are stored on the [EEPROM](https://github.com/caedm/wall-ink/wiki/Wall-ink-Memory#eeprom) of the esp8266.  They will persist through a reboot.  They will persist after taking the batteries out and turning the device on.  Admin mode settings will even persist after FLASHING THE FIRMWARE.  Yes.  That is correct.  You can flash the firmware of the project, and the Admin settings will remain in the EEPROM.  To clear the EEPROM, you must [run a special sketch to clear the settings](https://github.com/caedm/wall-ink/wiki/Wall-ink-Memory#flashing-the-device-doesnt-clear-the-eeprom).
+The settings in Admin mode are stored on the [EEPROM](https://github.com/roseundy/wall-ink/wiki/Wall-ink-Memory#eeprom) of the esp8266.  They will persist through a reboot.  They will persist after taking the batteries out and turning the device on.  Admin mode settings will even persist after FLASHING THE FIRMWARE.  Yes.  That is correct.  You can flash the firmware of the project, and the Admin settings will remain in the EEPROM.  To clear the EEPROM, you must [run a special sketch to clear the settings](https://github.com/roseundy/wall-ink/wiki/Wall-ink-Memory#flashing-the-device-doesnt-clear-the-eeprom).
 
 # Admin mode website
 The admin mode website allows configuration changes to many device settings as pictured and explained below:

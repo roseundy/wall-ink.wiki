@@ -1,1 +1,1 @@
-[Wall-ink-server wiki](https://github.com/caedm/wall-ink-server/wiki) for the companion project.
+[Wall-ink-server wiki](https://github.com/roseundy/wall-ink-server/wiki) for the companion project.
